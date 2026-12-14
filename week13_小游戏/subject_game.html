@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>HSK成语接龙挑战</title> <!-- 【第1处修改：结构/标题】改得更具有学科特色 -->
+<style>
+  /* 【第2处修改：样式】背景改成了淡绿色，字体改为了更柔和的颜色 */
+  body{font-family:"Microsoft YaHei",sans-serif;text-align:center;background:#e8f5e9;color:#333}
+  h1{color:#2e7d32}
+  #box{font-size:2em;margin:.6em;letter-spacing:.2em;color:#1b5e20}
+  input{padding:.5em;font-size:1em;width:14em;border:1px solid #81c784;border-radius:4px}
+  button{padding:.5em 1.2em;font-size:1em;background:#4caf50;color:#fff;border:none;border-radius:4px;cursor:pointer}
+  #tip{margin-top:1em;height:1.5em;font-weight:bold}
+  #score{color:#555; font-size:1.2em}
+  #emotion{font-size:2em; margin-top:10px;} /* 新增的情绪显示区 */
+</style>
+</head>
+<body>
+<h1>HSK成语接龙挑战</h1>
+<div id="box">愚公移山</div>
+<input id="ans" placeholder="接一个成语（首字 = 上一成语尾字）" onkeydown="if(event.key==='Enter')check()">
+<button onclick="check()">提交</button>
+<p id="tip"></p>
+<div id="emotion">😐</div> <!-- 新增：用于显示表情 -->
+<p id="score">得分：0</p>
+
+<script>
+let last = "山";
+let score = 0;
+let used = ["愚公移山"]; 
+
+function check(){
+  const w = document.getElementById("ans").value.trim();
+  const tip = document.getElementById("tip");
+  const emotion = document.getElementById("emotion");
+
+  if(!w){ 
+    tip.innerText = "请输入一个成语"; 
+    emotion.innerText = "🧐"; // 提示情绪
+    return; 
+  }
+  if(w.length < 4){ 
+    tip.innerText = "成语一般为 4 个字，请检查"; 
+    emotion.innerText = "🧐";
+    return; 
+  }
+  if(used.indexOf(w) >= 0){
+    tip.innerText = "这个成语已经用过啦，换一个";
+    tip.style.color = "#c62828";
+    emotion.innerText = "🙅‍♂️"; // 提示情绪
+    return;
+  }
+  if(w[0] === last){
+    score += 20; // 【第3处修改：逻辑】得分从10分改成了20分
+    used.push(w);
+    tip.innerText = "✓ 接对了！";
+    tip.style.color = "#2e7d32";
+    emotion.innerText = "🎉"; // 【情绪：鼓励】
+    
+    last = w[w.length - 1];
+    document.getElementById("box").innerText = w;
+    document.getElementById("score").innerText = "得分：" + score;
+    document.getElementById("ans").value = "";
+  } else {
+    tip.innerText = "✗ 首字应为「" + last + "」";
+    tip.style.color = "#c62828";
+    emotion.innerText = "❌"; // 【情绪：纠错】
+  }
+}
+</script>
+</body>
+</html>
